@@ -1,6 +1,6 @@
 extension:
   name: anofox_scenario
-  version: 2026.11.21
+  version: 2026.11.24
   description: Git-like branching for analytical databases. Attach isolated what-if
     scenarios as catalogs, edit them with ordinary SQL on copy-on-write delta storage,
     branch, diff, and merge them back.
@@ -13,8 +13,8 @@ extension:
   - jrosskopf
 repo:
   github: DataZooDE/anofox-scenario
-  ref: 186a477b57293b4b2054e4fc14c54f91bcf214a7
-  variegata: 186a477b57293b4b2054e4fc14c54f91bcf214a7
+  ref: 342d6fe5ced34b124f4639080502d09e70ad5079
+  variegata: 342d6fe5ced34b124f4639080502d09e70ad5079
 docs:
   hello_world: '-- History as recorded
 
