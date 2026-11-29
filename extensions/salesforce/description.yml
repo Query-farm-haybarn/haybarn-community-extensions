@@ -8,8 +8,8 @@ extension:
     \ compatibility guard), a per-job API quota governor, parent + grandparent relationship\
     \ STRUCT columns with diagnostics, queryAll (archived + deleted), Tooling-API\
     \ fast schema, and metadata helpers (manual cache refresh, picklist values, record\
-    \ types). Requires DuckDB v1.5.4 or newer."
-  version: 0.20.2
+    \ types). Requires DuckDB v1.5.6 or newer."
+  version: 0.22.1
   language: C++
   build: cmake
   license: MIT
@@ -18,7 +18,7 @@ extension:
   excluded_platforms: osx_amd64;wasm_mvp;wasm_eh;wasm_threads;windows_amd64_mingw;linux_amd64_musl;linux_arm64;linux_arm64_musl;windows_arm64
 repo:
   github: flozer/duckdb-salesforce
-  ref: 0c9c2620d7e0479cf9d499674187cd82bcb030d4
+  ref: ff658cfef83eb86b23922a4a14001c51734f551c
 docs:
   hello_world: '-- Published build is signed: INSTALL salesforce FROM community; LOAD
     salesforce;
@@ -57,10 +57,18 @@ docs:
     \ server sums in floating\npoint), salesforce_relationship_graph recurses child\
     \ relationships up to\nmax_depth with cycle protection, and the Report Bridge\
     \ resolves a report's\nbase object from the official reportTypeMetadata when the\
-    \ first category\nis unambiguous. Built and tested against DuckDB v1.5.4, v1.5.5,\
-    \ v1.5.6\nAND v2.0.0 (dual-line: one source tree, version selected at build time;\n\
-    v1.5.2/v1.5.3 support was dropped in v0.15.0 \u2014 see CHANGELOG.md). Full\n\
-    change history in this repo's CHANGELOG.md.\nSince v0.20.2, the vcpkg manifest\
+    \ first category\nis unambiguous. Built and tested against DuckDB v1.5.6, v2.0.0,\
+    \ and v2.0.1 (dual-line:\none source tree, version selected at build time; v1.5.2/v1.5.3\
+    \ dropped in\nv0.15.0, v1.5.4/v1.5.5 dropped in v0.21.0 - see CHANGELOG.md). Full\n\
+    change history in this repo's CHANGELOG.md.\nSince v0.22.1, client_secret is optional\
+    \ on every refresh-token path\n(public connected apps such as the Salesforce CLI's\
+    \ have none; an empty\nsecret is omitted from the token request instead of being\
+    \ rejected as\ninvalid_client), and the BLOB base64 decoder no longer overflows\
+    \ a signed\ninteger (output unchanged).\nSince v0.22.0, DuckDB v2.0.1 is a supported\
+    \ baseline alongside v1.5.6\nand v2.0.0 (v2.0.1 is a bugfix patch on the v2.0\
+    \ LTS line; no source\nchange - the dual-line v2.x path already covers it).\n\
+    Since v0.21.0, the supported DuckDB set was reduced to v1.5.6 + v2.0.0\n(v1.5.4/v1.5.5\
+    \ dropped, scope reduction; runtime unchanged).\nSince v0.20.2, the vcpkg manifest\
     \ version matches the release provenance;\nthis metadata-only patch carries the\
     \ same runtime code as v0.20.1.\nSince v0.20.1, DuckDB 2.0 table-function emissions\
     \ synchronize logical\nchunk cardinality with child vector sizes, and REST/Bulk\
