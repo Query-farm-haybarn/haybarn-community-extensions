@@ -1,7 +1,7 @@
 extension:
   name: oracle_scanner
   description: Read and write Oracle Database with no Oracle client
-  version: 0.8.3
+  version: 0.9.0
   language: C++
   build: cmake
   license: Apache-2.0
@@ -11,7 +11,7 @@ extension:
   requires_toolchains: vcpkg
 repo:
   github: krokozyab/quack-oracle
-  ref: fcf53d04c65b4e223fdb19fd66643be6386ba76a
+  ref: 57de4095cca6840038bb89ca436f1aeba7b4a0df
   variegata: d4aa50f9bf23ca44b44f0df48fb0065ba751f5be
 docs:
   hello_world: "-- The connection lives in a secret, so credentials stay out of SQL\
