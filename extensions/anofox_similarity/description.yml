@@ -1,6 +1,6 @@
 extension:
   name: anofox_similarity
-  version: 2026.11.22
+  version: 2026.11.25
   description: 'Multi-modal product similarity search for manufacturing supply chain
     planning. Find similar materials by BOM component overlap (Jaccard), graph-structural
     similarity (Weisfeiler-Lehman kernel), text embeddings, and transactional patterns,
@@ -18,8 +18,8 @@ extension:
   - jrosskopf
 repo:
   github: DataZooDE/anofox-similarity
-  ref: d7f8e29ce54c8f3984e5c325ccba0cacba48dfaa
-  variegata: d7f8e29ce54c8f3984e5c325ccba0cacba48dfaa
+  ref: 61ed663866eaa30aaaf8b9c5ada4dba832314049
+  variegata: 61ed663866eaa30aaaf8b9c5ada4dba832314049
 docs:
   hello_world: "-- Components (BOM) for each product\nCREATE TABLE bom_items (parent_id\
     \ VARCHAR, child_id VARCHAR);\nINSERT INTO bom_items VALUES\n  ('PUMP-A', 'SEAL-001'),\
