@@ -3,7 +3,7 @@ extension:
   description: Cheminformatics and CPU numerical analytics for DuckDB - molecular
     formats, descriptors, fingerprints, similarity, regression, statistical inference,
     experimental design, time series, reliability and model evaluation from SQL
-  version: 0.8.0
+  version: 0.8.2
   language: C++
   build: cmake
   requires_toolchains: rust
@@ -14,22 +14,24 @@ extension:
   - nkwork9999
 repo:
   github: nkwork9999/duckSMILES
-  ref: 15324f9f49108299d41267c03c4696aa8e09d11e
+  ref: 0507f28beb620b545ce2cecb43c790dc63561a37
 docs:
-  hello_world: "-- Parse SMILES and get molecular formula\nSELECT mol_formula('CCO');\n\
-    -- C2H6O\n\n-- All 291 molecular descriptors in catalog order\nSELECT mol_descriptor_catalog_json(),\
-    \ mol_descriptor_values_json('CCO');\n\n-- Calculate molecular weight\nSELECT\
-    \ round(mol_weight('c1ccccc1'), 2);\n-- 78.11\n\n-- Wildman-Crippen LogP and molar\
-    \ refractivity (match RDKit)\nSELECT round(logp_crippen('CCO'), 4), round(mol_mr('c1ccccc1'),\
-    \ 3);\n-- -0.0014, 26.442\n\n-- QED drug-likeness score (RDKit Chem.QED, weights_mean)\n\
-    SELECT round(qed('CC(=O)Oc1ccccc1C(=O)O'), 3);\n-- 0.550   (aspirin)\n\n-- Drug-likeness\
-    \ rule panels + toxicophore alerts\nSELECT lipinski_violations('CC(=O)Oc1ccccc1C(=O)O'),\n\
-    \       druglikeness_pass('CC(=O)Oc1ccccc1C(=O)O', 'veber'),\n       structural_alerts_json('O=Cc1ccccc1');\n\
-    -- 0, 1, [\"aldehyde\",\"aldehyde_any\"]\n\n-- Morgan/ECFP fingerprint + similarity\
-    \ between two BLOBs\nSELECT round(tanimoto_bit(morgan_fp_bits('CCO'), morgan_fp_bits('CCN')),\
-    \ 4);\n-- 0.3333\n\n-- In-silico docking: SMILES ligand vs PDB receptor -> ranked\
-    \ poses (JSON)\nSELECT dock('CCO', :receptor_pdb, 1.7,0.2,0.5, 8,8,8, 20, 42);\n\
-    \n-- Retrospective virtual-screening enrichment over a docked, labelled library\n\
+  hello_world: "-- Davies HLB for n-butanol (manually assigned groups)\nSELECT chem_davies_hlb(MAP\
+    \ {'hydrocarbon': 4, 'free_hydroxyl': 1});\n-- 7.0\n\n-- Parse SMILES and get\
+    \ molecular formula\nSELECT mol_formula('CCO');\n-- C2H6O\n\n-- All 291 molecular\
+    \ descriptors in catalog order\nSELECT mol_descriptor_catalog_json(), mol_descriptor_values_json('CCO');\n\
+    \n-- Calculate molecular weight\nSELECT round(mol_weight('c1ccccc1'), 2);\n--\
+    \ 78.11\n\n-- Wildman-Crippen LogP and molar refractivity (match RDKit)\nSELECT\
+    \ round(logp_crippen('CCO'), 4), round(mol_mr('c1ccccc1'), 3);\n-- -0.0014, 26.442\n\
+    \n-- QED drug-likeness score (RDKit Chem.QED, weights_mean)\nSELECT round(qed('CC(=O)Oc1ccccc1C(=O)O'),\
+    \ 3);\n-- 0.550   (aspirin)\n\n-- Drug-likeness rule panels + toxicophore alerts\n\
+    SELECT lipinski_violations('CC(=O)Oc1ccccc1C(=O)O'),\n       druglikeness_pass('CC(=O)Oc1ccccc1C(=O)O',\
+    \ 'veber'),\n       structural_alerts_json('O=Cc1ccccc1');\n-- 0, 1, [\"aldehyde\"\
+    ,\"aldehyde_any\"]\n\n-- Morgan/ECFP fingerprint + similarity between two BLOBs\n\
+    SELECT round(tanimoto_bit(morgan_fp_bits('CCO'), morgan_fp_bits('CCN')), 4);\n\
+    -- 0.3333\n\n-- In-silico docking: SMILES ligand vs PDB receptor -> ranked poses\
+    \ (JSON)\nSELECT dock('CCO', :receptor_pdb, 1.7,0.2,0.5, 8,8,8, 20, 42);\n\n--\
+    \ Retrospective virtual-screening enrichment over a docked, labelled library\n\
     SELECT roc_auc(list(score), list(is_active)),\n       enrichment_factor(list(score),\
     \ list(is_active), 0.01),\n       bedroc(list(score), list(is_active), 20.0)\n\
     FROM docked_library;\n\n-- CPU PCA on a numeric matrix, returning versioned JSON\n\
@@ -43,21 +45,21 @@ docs:
     \ skeleton matching\n- MOL/SDF: V2000/V3000 block parsing, 3D geometry, molecule\
     \ counting\n- PDB/CIF/XYZ: protein structure analysis (atom, chain, residue, model\
     \ counts)\n- SELFIES: bidirectional SMILES-SELFIES conversion for ML pipelines\n\
-    \n**435 SQL overloads**, including the 156 molecular overloads and\n279 CPU analytics\
-    \ functions. Molecular methods cover property extraction, format conversion,\n\
-    structural comparison, fingerprinting, similarity search, drug-likeness /\ntoxicophore\
-    \ filtering, and structure-based virtual screening.\n\nFunction descriptions,\
-    \ meaningful argument names, runnable examples and\ncategories are discoverable\
-    \ through `duckdb_functions()` for every overload.\nFilter with `list_contains(categories,\
-    \ 'ducksmiles')` after loading the extension.\n\n**Descriptors (RDKit-faithful\
-    \ ports):**\n- 21 structural-profile functions: fragments, formal charge, hydrogen\
-    \ and\n  bond counts, ring membership, elemental counts, fractions, isotope-aware\n\
-    \  heavy-atom mass and mean heavy-atom degree. A pinned RDKit 2025.09.6\n  reference\
-    \ suite checks 4,510 inputs; this is finite-corpus validation,\n  not a guarantee\
-    \ of full RDKit parser/sanitizer equivalence.\n- `logp_crippen()` / `mol_mr()`\
-    \ - Wildman-Crippen LogP and molar refractivity.\n- `tpsa()` - Ertl topological\
-    \ polar surface area.\n- `qed()` - QED drug-likeness (Bickerton 2012), a port\
-    \ of RDKit `Chem.QED`.\n- Lipinski set: `num_h_donors()`, `num_h_acceptors()`,\
+    \n**448 documented SQL overloads**, including a Davies HLB calculator and\na table\
+    \ of the 13 signed group contributions. Molecular methods cover property extraction,\
+    \ format conversion,\nstructural comparison, fingerprinting, similarity search,\
+    \ drug-likeness /\ntoxicophore filtering, and structure-based virtual screening.\n\
+    \nFunction descriptions, meaningful argument names, runnable examples and\ncategories\
+    \ are discoverable through `duckdb_functions()` for every overload.\nFilter with\
+    \ `list_contains(categories, 'ducksmiles')` after loading the extension.\n\n**Descriptors\
+    \ (RDKit-faithful ports):**\n- 21 structural-profile functions: fragments, formal\
+    \ charge, hydrogen and\n  bond counts, ring membership, elemental counts, fractions,\
+    \ isotope-aware\n  heavy-atom mass and mean heavy-atom degree. A pinned RDKit\
+    \ 2025.09.6\n  reference suite checks 4,510 inputs; this is finite-corpus validation,\n\
+    \  not a guarantee of full RDKit parser/sanitizer equivalence.\n- `logp_crippen()`\
+    \ / `mol_mr()` - Wildman-Crippen LogP and molar refractivity.\n- `tpsa()` - Ertl\
+    \ topological polar surface area.\n- `qed()` - QED drug-likeness (Bickerton 2012),\
+    \ a port of RDKit `Chem.QED`.\n- Lipinski set: `num_h_donors()`, `num_h_acceptors()`,\
     \ `num_rotatable_bonds()`,\n  `fraction_csp3()`, `num_heteroatoms()`, and the\
     \ full ring-count descriptor family.\n\n**Mass context and native graphs:**\n\
     - Isotope-labelled formula masses, average formula weights, composition JSON,\n\
@@ -120,6 +122,12 @@ docs:
     \ average molecular weight,\nheavy-atom count and ring count in one STRUCT from\
     \ a single parse. The source\nrepository also includes a Python typed mass-window\
     \ join and a batched descriptor\nreader.\n\nUse sdf_projected_properties_json(sdf,\
-    \ names) to read selected tags with original SDF record numbers.\nThe source repository\
-    \ also includes typed molecular search, versioned fingerprint indexes,\ndescriptor\
-    \ caching, and scaffold-based dataset splitting.\n\n[English project documentation](https://nkwork9999.github.io/duckSMILES/).\n"
+    \ names) to read selected tags with original SDF record numbers.\nThe community\
+    \ extension installs the native SQL functions, including\nmorgan_fp_bits and tanimoto_bit.\
+    \ The source repository also provides a\nPython helper for typed molecular search,\
+    \ versioned fingerprint indexes,\ndescriptor caching, and scaffold-based dataset\
+    \ splitting. Its FingerprintIndex\ncomputes the eligible popcount range once per\
+    \ query before exact Tanimoto\nscoring. Set `use_segments=True` when constructing\
+    \ the index to try an\nexperimental bound over eight 256-bit segments of a 2048-bit\
+    \ fingerprint.\n[Example and benchmark results](https://github.com/nkwork9999/duckSMILES#exact-molecular-similarity-search).\n\
+    \n[English project documentation](https://nkwork9999.github.io/duckSMILES/).\n"
