@@ -2,7 +2,7 @@ extension:
   name: plinking_duck
   description: Read and write PLINK 2 genomics file formats and run common genetic
     analyses directly in SQL
-  version: 0.17.0
+  version: 0.18.1
   language: C++
   build: cmake
   license: MIT
@@ -11,9 +11,9 @@ extension:
   - teaguesterling
 repo:
   github: teaguesterling/plinking_duck
-  ref: b808cfe4809be72c1951add834dbe85b3f992aa9
+  ref: baf5f2ba642b30cfc7eed3a15b52ca8b53aaabea
   variegata: 7a34f3ab8d76534aaebed0aaa88e8ef27099f4e6
-  ref_next: b808cfe4809be72c1951add834dbe85b3f992aa9
+  ref_next: baf5f2ba642b30cfc7eed3a15b52ca8b53aaabea
 docs:
   hello_world: '-- Read variant metadata from a .pvar file
 
