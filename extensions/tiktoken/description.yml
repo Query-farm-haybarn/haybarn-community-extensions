@@ -1,0 +1,81 @@
+extension:
+  name: tiktoken
+  description: "Exact LLM token counting, tokenization and token-aware RAG chunking\
+    \ in SQL \u2014 OpenAI BPE encodings bundled in the binary (no runtime download)"
+  version: 0.1.0
+  language: Rust
+  build: cargo
+  license: MIT
+  requires_toolchains: rust
+  maintainers:
+  - alitrack
+  excluded_platforms: linux_arm64;wasm_mvp;wasm_eh;wasm_threads
+repo:
+  github: alitrack/duckdb-tiktoken
+  ref: bf52619e57728a29e8adeae90b25410d9cc060ac
+docs:
+  hello_world: 'LOAD tiktoken;
+
+
+    -- Exact BPE token count (default encoding cl100k_base, GPT-3.5/GPT-4 family)
+
+    SELECT count_tokens(''hello world'');                    -- 2
+
+    SELECT count_tokens(''hello world'', ''gpt-4o'');          -- o200k_base count
+
+    SELECT count_tokens(''hello world'', ''not-a-model'');     -- NULL (never an error)
+
+
+    -- Tokenize to BPE ids
+
+    SELECT len(tokenize_ids(''hello world''));               -- 2
+
+
+    -- Keep the first N tokens, decoded
+
+    SELECT truncate_to_tokens(''The quick brown fox jumps over the lazy dog.'', 3);
+
+    -- -> The quick brown
+
+
+    -- Token-aware RAG chunking (<= max_tokens per chunk, overlap shared)
+
+    SELECT len(chunk_by_tokens(''The quick brown fox jumps over the lazy dog. Pack
+    my box.'', 8, 2));
+
+
+    -- The 5 bundled BPE encodings + the version
+
+    SELECT * FROM supported_encodings();
+
+    SELECT tiktoken_version();
+
+    '
+  extended_description: "## tiktoken \u2014 exact LLM token counting & RAG chunking\
+    \ in SQL\n\nCount, tokenize, and chunk text by real BPE tokens right where you\
+    \ query\nit. Powered by [tiktoken-rs](https://crates.io/crates/tiktoken-rs),\n\
+    which bundles the five OpenAI BPE encodings (cl100k_base, o200k_base,\ngpt-4,\
+    \ gpt-3.5-turbo, p50k_base, r50k_base) inside the binary \u2014 **no\nnetwork\
+    \ download at runtime**. Written against the C Extension API\n(ABI v1.2.0) through\
+    \ [quack-rs](https://github.com/tomtom215/quack-rs):\nscalar functions read real\
+    \ input vectors and return real columns (no VGI,\nno Arrow IPC, no JSON shims).\n\
+    \nThe tokenization core is a port of Query-farm's\n[vgi-tiktoken](https://github.com/Query-farm/vgi-tiktoken)\
+    \ (MIT); only\nthe transport layer was replaced with direct C-API vector I/O.\n\
+    \n**8 functions:**\n\n| Function | Signature | Returns |\n|----------|-----------|---------|\n\
+    | `count_tokens` | `(text[, model])` | `BIGINT` \u2014 BPE token count |\n| `tokenize_ids`\
+    \ | `(text[, model])` | `INTEGER[]` \u2014 BPE token ids |\n| `truncate_to_tokens`\
+    \ | `(text, n[, model])` | `VARCHAR` \u2014 first `n` tokens decoded |\n| `chunk_by_tokens`\
+    \ | `(text, max_tokens[, overlap[, model]])` | `VARCHAR[]` \u2014 RAG chunks |\n\
+    | `encoding_for_model` | `(model)` | `VARCHAR` \u2014 model \u2192 encoding name\
+    \ |\n| `supported_encodings` | `()` | table: `encoding VARCHAR` |\n| `tiktoken_version`\
+    \ | `()` | `VARCHAR` \u2014 version string |\n\n**Model / encoding resolution:**\
+    \ a NULL or empty `model` uses the default\n`cl100k_base`; a known model name\
+    \ (gpt-4o, gpt-4, \u2026) maps to its encoding;\na canonical encoding name (o200k_base,\
+    \ \u2026) is used directly. An **unknown\nmodel is a documented, recoverable condition\
+    \ \u2192 the row's result is SQL\nNULL, never an error**, so dirty data does not\
+    \ abort a query. `n < 0` /\n`max_tokens <= 0` / `overlap < 0` are clean semantic\
+    \ errors.\n\nCounts are **exact** for the OpenAI BPE families; for other families\n\
+    (Claude, Llama, Mistral, Gemini, \u2026) tiktoken is a close proxy but not\nexact\
+    \ \u2014 those vendors use different tokenizers.\n\n**Hard limits** (clean SQL\
+    \ errors, never crashes or silent loss): per-text\n16 MiB, `tokenize_ids` 1M ids,\
+    \ `chunk_by_tokens` 100k chunks.\n\n**Install:** `INSTALL tiktoken FROM community;`\n"
