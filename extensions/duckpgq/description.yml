@@ -11,7 +11,7 @@ extension:
 repo:
   github: cwida/duckpgq-extension
   variegata: 61f5d08270bef2c81fc4e5d9af32739e67adc2be
-  ref: 9c11bc192a071c9e44cef16cced90a22d7d7db2c
+  ref: 7e300af593519e7fa673680f588ae1a03b41c7f8
 docs:
   hello_world: "SET active_grammar_extensions = ['duckpgq'];\n\nCREATE TABLE Person\
     \ AS SELECT * FROM 'https://gist.githubusercontent.com/Dtenwolde/2b02aebbed3c9638a06fda8ee0088a36/raw/8c4dc551f7344b12eaff2d1438c9da08649d00ec/person-sf0.003.csv';\n\
