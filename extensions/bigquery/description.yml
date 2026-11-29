@@ -1,10 +1,8 @@
 extension:
   name: bigquery
-  # Haybarn: cold build (grpc / arrow / google-cloud from vcpkg source) runs past the 45-minute default.
-  haybarn_job_timeout_minutes: 150
   description: Integrates DuckDB with Google BigQuery, allowing direct querying and
     management of BigQuery datasets
-  version: 0.13.0
+  version: 0.14.0
   language: C++
   build: cmake
   license: MIT
@@ -14,9 +12,10 @@ extension:
   opt_in_platforms: linux_amd64_musl;linux_arm64_musl
   maintainers:
   - hafenkran
+  haybarn_job_timeout_minutes: 150
 repo:
   github: hafenkran/duckdb-bigquery
-  ref: 5439a6a58439af4c05064f80a28b159c5a1424e7
+  ref: 440b30ba22396d0110662ee3a657de9cfeb8e6f3
 docs:
   hello_world: "-- Attach to your BigQuery Project\nD ATTACH 'project=my_gcp_project'\
     \ AS bq (TYPE bigquery, READ_ONLY);\n\n-- Show all tables in all datasets in the\
