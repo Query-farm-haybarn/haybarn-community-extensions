@@ -2,7 +2,7 @@ extension:
   name: tresor
   description: 'Your company login, your role''s secrets: S3, Postgres, APIs and more
     from a secrets service, with nothing on the laptop.'
-  version: 0.1.1
+  version: 0.2.0
   language: C++
   build: cmake
   license: MIT
@@ -11,7 +11,7 @@ extension:
   opt_in_platforms: windows_arm64
 repo:
   github: hugr-lab/tresor
-  ref: b2937ac5f901908cf0de179a9027e133c6b3b37f
+  ref: 4e33888a79841bb7ac4c4c14872b2b7aa8cbe905
 docs:
   hello_world: 'INSTALL tresor FROM community;
 
@@ -81,10 +81,25 @@ docs:
     **Pipelines without passwords.** Jobs log in as themselves: GitHub Actions OIDC,
     Kubernetes service
 
-    accounts, Azure managed identities, a private key - no stored secret at all. dbt-duckdb
-    works through
+    accounts, Azure managed identities, a SPIFFE workload''s JWT-SVID, a private key,
+    a token file the platform
 
-    its profile.
+    rotates - no stored secret at all. dbt-duckdb works through its profile.
+
+
+    **Keys that never leave the service.** Some values are computed by the service,
+    not handed out: for an
+
+    encrypted SQL Server backup (2017 to 2025, EKM keys included), the service unwraps
+    the backup''s key with the
+
+    private key it holds, or in your key vault for an EKM key, and only the unwrapped
+    key comes back. Another
+
+    extension asks for it through a neutral contract, knowing nothing of tresor; the
+    private key never reaches
+
+    the laptop.
 
 
     **Inside your own application.** Python, Go, Rust, Java and DuckDB-wasm in the
