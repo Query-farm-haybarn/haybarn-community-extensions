@@ -1,7 +1,7 @@
 extension:
   name: curl_httpfs
   description: httpfs with connection pool, HTTP/2 and async IO.
-  version: 0.5.0
+  version: 0.5.1
   language: C++
   build: cmake
   license: MIT
@@ -10,7 +10,7 @@ extension:
   - dentiny
 repo:
   github: dentiny/duckdb-curl-filesystem
-  ref: e87b297515c4ae002b7574fee431ad6cf205ee63
+  ref: 1b3c94882fe8387c4454ce2f91f59eadc9a27c68
 docs:
   hello_world: 'SELECT length(content) AS char_count FROM read_text(''https://raw.githubusercontent.com/dentiny/duck-read-cache-fs/main/test/data/stock-exchanges.csv'');
 
