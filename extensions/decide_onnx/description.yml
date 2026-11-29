@@ -3,7 +3,7 @@ extension:
   description: Classify rows, route messages and answer yes/no questions in SQL in
     English, French, German, Spanish and Italian with the vela3-fast-multilingual
     decision model, on CPU via ONNX Runtime
-  version: 0.2.0
+  version: 0.2.1
   language: C++
   build: cmake
   license: MIT
@@ -13,7 +13,7 @@ extension:
   - redox
 repo:
   github: altertable-ai/duckdb-decide_onnx
-  ref: 8b64fcf52bef0d737ddda7fbd8c4bc512d982732
+  ref: be1c19fee05a31fc084393e6322371aa9c48513c
 docs:
   hello_world: "INSTALL decide_onnx FROM community;\nLOAD decide_onnx;\n\n-- vela3-fast-multilingual\
     \ (an ONNX export) is downloaded from assets.altertable.ai and cached on first\
