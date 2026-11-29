@@ -3,18 +3,19 @@ extension:
   description: Comprehensive processing extension for web markup languages (XML and
     HTML) with SAX streaming for large files, intelligent schema inference, XPath-based
     data extraction, and HTML table parsing.
-  version: 2.16.0
+  version: 2.16.1
   language: C++
   build: cmake
   license: MIT
   requires_toolchains: vcpkg
+  excluded_platforms: windows_amd64_mingw
   maintainers:
   - teaguesterling
 repo:
   github: teaguesterling/duckdb_webbed
-  ref: 8ee389b53b2e32d16c51c86d9ee9a63ace7d904e
+  ref: 076cbb3c8f3c22e4d137867f64c7b8950bceb1b3
   variegata: 18c22232ebdb387014f4e024c5e41a2326358c88
-  ref_next: 8ee389b53b2e32d16c51c86d9ee9a63ace7d904e
+  ref_next: 076cbb3c8f3c22e4d137867f64c7b8950bceb1b3
 docs:
   docs_url: https://duckdb-webbed.readthedocs.io
   hello_world: '-- Load the extension
