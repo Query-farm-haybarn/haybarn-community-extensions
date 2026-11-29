@@ -2,14 +2,16 @@ extension:
   name: vgi
   description: Call table, scalar, aggregate and COPY functions served by remote workers
     over Apache Arrow IPC. Installs from the Query.Farm extension repository.
-  version: '2026110601'
+  version: '2026112401'
   language: C++
   build: cmake
   license: MIT
   excluded_platforms: windows_amd64_mingw
+  # Haybarn builds the full extension at haybarn_ref (native Iroh is Rust),
+  # not upstream's placeholder, so it keeps the Rust toolchain.
+  requires_toolchains: parser_tools;rust
   maintainers:
   - rustyconover
-  requires_toolchains: parser_tools;rust
 repo:
   github: query-farm/vgi
   ref: a94777f6cb3921fa0bee2d79e8639de5f2ed4278
