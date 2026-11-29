@@ -12,7 +12,7 @@ extension:
   - mlafeldt
 repo:
   github: duckdb/extension-template-rs
-  ref: e2492247ab8e8176aab7ab95ef1c9afa346f4938
+  ref: c517ec1d417cf4ed7a1d6e9925eecf7e53b001d9
   variegata: abb7b2f3f954a47f90fc37a99cda3ce0618e6094
 docs:
   hello_world: 'FROM rusty_quack([''world'']);
