@@ -1,7 +1,7 @@
 extension:
   name: httpfs_timeout_retry
   description: Add per-operation timeout and retry for httpfs extension
-  version: 0.2.0
+  version: 0.2.1
   language: C++
   build: cmake
   license: MIT
@@ -10,7 +10,7 @@ extension:
   - dentiny
 repo:
   github: dentiny/duckdb-httpfs-timeout-retry
-  ref: 39408501afde61b6257b9f610fbf2f523e90e6e1
+  ref: 78953a2bf66a5ec9dfee5ae25ae4fb8608755bbf
 docs:
   hello_world: 'SET httpfs_timeout_file_operation_ms = 30000;      -- 30 seconds
 
