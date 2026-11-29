@@ -15,4 +15,4 @@ repo:
   github: query-farm/adbc_scanner
   ref: c0f05dc21f808a528e1797806759a9c7d3b80377
   variegata: d76672f3a87b490467a01dbcc767610f9ecd849e
-  haybarn_ref: 98ff0a39fc46e7c0b9db6e528569873b5fe87c44
+  haybarn_ref: ec1f2c2c060599f746e8838da59ec17760fc3e5e
