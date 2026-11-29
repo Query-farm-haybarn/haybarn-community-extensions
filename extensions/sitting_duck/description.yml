@@ -1,8 +1,8 @@
 extension:
   name: sitting_duck
-  description: Parse and analyze source code ASTs from 28 programming languages with
+  description: Parse and analyze source code ASTs from 29 programming languages with
     tree-sitter grammars, pattern matching, and structural search
-  version: 1.18.4
+  version: 1.19.0
   language: C++
   build: cmake
   license: Apache-2.0
@@ -12,9 +12,9 @@ extension:
   haybarn_test_timeout_minutes: 120
 repo:
   github: teaguesterling/sitting_duck
-  ref: c2a386367fb3e4c0d5b55866322c2ba34fe7db9a
+  ref: 6c971a037f7ca03d95f76183de9f384b179fa7bf
   variegata: cee95ef6eeb33aa6c25527769d3ebf97898aa994
-  ref_next: c2a386367fb3e4c0d5b55866322c2ba34fe7db9a
+  ref_next: 6c971a037f7ca03d95f76183de9f384b179fa7bf
 docs:
   hello_world: "-- Parse Python code and find function definitions\nSELECT name, start_line,\
     \ peek\nFROM parse_ast('\ndef hello():\n    return \"hello world\"\ndef greet(name):\n\
