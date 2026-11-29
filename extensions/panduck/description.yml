@@ -3,7 +3,7 @@ extension:
   description: Read documents natively into the duck_block vocabulary -- DOCX, ODT,
     EPUB, RTF, LaTeX, Org, RST, ipynb, MediaWiki and Textile -- and write them back
     as Pandoc JSON, without linking Pandoc
-  version: 0.12.0
+  version: 0.14.0
   language: C++
   build: cmake
   license: MIT
@@ -13,9 +13,9 @@ extension:
   vcpkg_commit: 84bab45d415d22042bd0b9081aea57f362da3f35
 repo:
   github: teaguesterling/duckdb_panduck
-  ref: 49bfd9e8e8d8c1816c81da1125c55321bbc36e12
+  ref: 15e0a88c120d064cb8df4de9dfd787cbff583ac1
   variegata: dc094ee3261251a69f3f394b775709a682fb0640
-  ref_next: 49bfd9e8e8d8c1816c81da1125c55321bbc36e12
+  ref_next: 15e0a88c120d064cb8df4de9dfd787cbff583ac1
 docs:
   hello_world: "LOAD panduck;\n\n-- Read a document straight into flattened duck_block\
     \ rows\nSELECT * FROM read_docx_blocks('report.docx');\nSELECT * FROM read_epub_blocks('book.epub');\n\
