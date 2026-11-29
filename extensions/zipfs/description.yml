@@ -1,19 +1,20 @@
 extension:
   name: zipfs
   description: Read files within zip archives
-  version: 2.0.0
+  version: 2.0.1
   language: C++
   build: cmake
   license: MIT
   maintainers:
-    - isaacbrodsky
-
+  - isaacbrodsky
 repo:
   github: isaacbrodsky/duckdb-zipfs
-  ref: fd9fec45453caef9bd1a89a7f6d92e421da63ca8
-
+  ref: 1e0490a30e0de14bdb6e692d7cfa85196f512be1
 docs:
-  hello_world: |
-    SELECT * FROM 'zip://my_zip.zip/my_file.csv';
-  extended_description: |
-    The zipfs extension adds support for reading files from within zip files and other archives.
+  hello_world: 'SELECT * FROM ''zip://my_zip.zip/my_file.csv'';
+
+    '
+  extended_description: 'The zipfs extension adds support for reading files from within
+    zip files and other archives.
+
+    '
