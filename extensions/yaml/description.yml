@@ -2,7 +2,7 @@ extension:
   name: yaml
   description: Read YAML files into DuckDB with native YAML type support, comprehensive
     extraction functions, and seamless JSON interoperability
-  version: 1.12.1
+  version: 1.12.2
   language: C++
   build: cmake
   license: MIT
@@ -11,9 +11,9 @@ extension:
   vcpkg_commit: 656be05781442d5c4cb14978f6c7bf47b6e12b32
 repo:
   github: teaguesterling/duckdb_yaml
-  ref: 0c4bb9048be18b08db271b87e82b868f0a25f196
+  ref: d9b5b2014f024af87ab0bb5ba1e361b7addd04c9
   variegata: 4d9aaffb613d1e381087866414d25c329d7501a3
-  ref_next: 0c4bb9048be18b08db271b87e82b868f0a25f196
+  ref_next: d9b5b2014f024af87ab0bb5ba1e361b7addd04c9
 docs:
   hello_world: "-- Load the extension\nLOAD yaml;\n\n-- Query YAML files directly\n\
     SELECT * FROM 'config.yaml';\nSELECT * FROM 'data/*.yml' WHERE active = true;\n\
