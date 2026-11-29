@@ -2,7 +2,7 @@ extension:
   name: table_inspector
   description: Observability into DuckDB storage internals at the database, table,
     and column levels
-  version: 0.2.0
+  version: 0.2.1
   language: C++
   build: cmake
   license: MIT
@@ -12,7 +12,7 @@ extension:
   - dentiny
 repo:
   github: dentiny/duckdb-table-inspector
-  ref: 48053bb7f6d81dd83c3123fe9c43125df6c91022
+  ref: 39b57aa3d00757e7059c138c928d564157a35b22
 docs:
   hello_world: '-- List all attached persistent databases with file sizes
 
