@@ -6,23 +6,18 @@ extension:
   build: cmake
   license: MIT
   maintainers:
-    - hannes
-
-  # (Optional) param that specifies required extra toolchains
-  requires_toolchains: "rust"
-  # (Optional) param that specifies a precise vcpkg commit to use. Uses COMMUNITY_EXTENSION_VCPKG_COMMIT by default
-  # vcpkg_commit: "cd61e1e26a038e82d6550a3ebbe0fbbfe7da78e3"
-  # (Optional) this extension requires additional custom toolchain setup
+  - hannes
+  requires_toolchains: rust
   custom_toolchain_script: true
-  # (Optional) ';' separated list of additional platforms
-  opt_in_platforms: "windows_arm64;"
-
+  opt_in_platforms: windows_arm64;
 repo:
   github: duckdb/extension-template
-  ref: cfaf3e236008e782d27f4341b0ee036002d0a449
-
+  ref: 17f0d300f18616e554f7cc86d54e878b82334412
 docs:
-  hello_world: |
-    SELECT waddle('DuckDB!');
-  extended_description: |
-    The waddle extension is based on DuckDB's [Extension Template](https://github.com/duckdb/extension-template/), and it's a great starting point to get started building more advanced extensions.
+  hello_world: 'SELECT waddle(''DuckDB!'');
+
+    '
+  extended_description: 'The waddle extension is based on DuckDB''s [Extension Template](https://github.com/duckdb/extension-template/),
+    and it''s a great starting point to get started building more advanced extensions.
+
+    '
