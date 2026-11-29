@@ -1,8 +1,8 @@
 extension:
   name: duck_dggs
   description: DuckDB extension for discrete global grid systems (DGGS) powered by
-    DGGRID v9.2.
-  version: 0.2.2
+    DGGRID v9.31.
+  version: 0.3.0
   language: C++
   build: cmake
   license: MIT
@@ -10,7 +10,7 @@ extension:
   - am2222
 repo:
   github: am2222/duckdb-dggs
-  ref: f5e9bc739807af227bc680754a377a656904ef31
+  ref: 87c86742c25774417812ac634b358d89bdbcab19
 docs:
   hello_world: "INSTALL duck_dggs FROM community;\nLOAD duck_dggs;\n\n-- Geographic\
     \ point \u2192 cell ID at resolution 5 (default ISEA4H grid)\nSELECT geo_to_seqnum('POINT(0.0\
