@@ -1,7 +1,7 @@
 extension:
   name: onager
   description: A DuckDB extension for graph data analytics
-  version: 0.4.0
+  version: 0.5.0
   language: Rust & C++
   build: cmake
   license: MIT OR Apache-2.0
@@ -11,7 +11,7 @@ extension:
   requires_toolchains: rust
 repo:
   github: CogitatorTech/onager
-  ref: ab472a7da9e85ff1e2d0d23feae2c824d876ce30
+  ref: e7b2ce5f552f1a55c37bbbba677967ed96316510
 docs:
   hello_world: '-- 1. Check extension version
 
