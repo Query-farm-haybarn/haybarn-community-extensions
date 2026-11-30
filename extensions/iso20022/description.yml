@@ -1,0 +1,111 @@
+extension:
+  name: iso20022
+  description: "SWIFT MT / ISO 20022 MX payment messages in SQL \u2014 sniff the MT\
+    \ type, read tagged fields, exact :32A: interbank amount, structural validation;\
+    \ no external SWIFT tooling"
+  version: 0.1.0
+  language: Rust
+  build: cargo
+  license: MIT
+  requires_toolchains: rust
+  maintainers:
+  - alitrack
+  excluded_platforms: linux_arm64;wasm_mvp;wasm_eh;wasm_threads
+repo:
+  github: alitrack/duckdb-iso20022
+  ref: 454d5cf8926bd797201dd6fcf8a3d28c397f216e
+docs:
+  hello_world: 'LOAD iso20022;
+
+
+    -- Sniff the MT type from the {2:...} block
+
+    SELECT iso20022_mt_type(''{1:F01X}{2:I103X}{4:
+
+    :23B:CRED
+
+    :20:R
+
+    :32A:260101EUR1234,56
+
+    -}'');                                        -- MT103
+
+
+    -- Read a tagged B-block field (prefix match, first occurrence)
+
+    SELECT iso20022_mt103_field(''{1:F01X}{2:I103X}{4:
+
+    :23B:CRED
+
+    :20:R
+
+    :32A:260101EUR1234,56
+
+    -}'', ''20'');                                 -- R
+
+
+    -- The exact :32A: interbank settled amount (comma-normalized, never a float)
+
+    SELECT iso20022_mt103_amount(''{1:F01X}{2:I103X}{4:
+
+    :23B:CRED
+
+    :20:R
+
+    :32A:260101EUR1234,56
+
+    -}'');                                        -- 1234.56
+
+
+    -- Structural validation (total: never errors; clean messages -> NULL error list)
+
+    SELECT iso20022_validate_ok(''{1:F01X}{2:I103X}{4:
+
+    :23B:CRED
+
+    :20:R
+
+    :32A:260101EUR1234,56
+
+    :50K:/123
+
+    :59A:/456
+
+    :70:/ACC
+
+    -}'');                                        -- true when a full MT103
+
+
+    -- Not an MT/MX message -> NULL / false, never a SQL error
+
+    SELECT iso20022_mt_type(''garbage not swift'');      -- NULL
+
+    '
+  extended_description: "## iso20022 \u2014 SWIFT MT / ISO 20022 MX inspection in\
+    \ SQL\n\nSniff the MT type, read any tagged field of an MT103/MT202, pull out\
+    \ the\nexact `:32A:` interbank settled amount (comma-normalized, never a float),\n\
+    and run structural validation \u2014 right in DuckDB, **no external SWIFT\ntooling**.\n\
+    \nThe engine (`iso20022_core/`) is a verbatim port of the pure-compute core\n\
+    of Query-farm's `vgi-iso20022` worker (MIT) \u2014 a SWIFT **MT**\n(MT103/202/940/942)\
+    \ + ISO 20022 **MX** (pacs/pain/camt) parser with no\nI/O, no network, no Arrow\
+    \ \u2014 with only the transport layer swapped for\ndirect C-API vector I/O.\n\
+    \n**5 functions:**\n\n| Function | Returns | Notes |\n|----------|---------|-------|\n\
+    | `iso20022_mt_type` | `(content) \u2192 VARCHAR` | `{2:I103\u2026}` block type\
+    \ \u2192 `MT103` / `MT202`; `NULL` when not an MT |\n| `iso20022_mt103_field`\
+    \ | `(content, tag) \u2192 VARCHAR` | raw value of a tagged B-block field (prefix\
+    \ match, first occurrence) |\n| `iso20022_mt103_amount` | `(content) \u2192 VARCHAR`\
+    \ | the `:32A:` settled amount as a canonical decimal string (comma\u2192dot,\
+    \ `rust_decimal`) |\n| `iso20022_validate_ok` | `(content) \u2192 BOOLEAN` | `true`\
+    \ when the message passes structural validation (total) |\n| `iso20022_validate_errors`\
+    \ | `(content) \u2192 LIST(VARCHAR)` | the validation error strings; `NULL` when\
+    \ clean |\n\n**Semantics:** sniffing is **total** \u2014 anything not a recognizable\n\
+    MT/MX message yields `NULL` (type/field/amount) or `false`/`NULL`\n(validation),\
+    \ never a SQL error. **Money is exact** \u2014 the `:32A:` amount\nparses via\
+    \ `rust_decimal` (comma-normalized) and returns its canonical\nstring, so MT\u2194\
+    MX amount-equality joins are byte-exact with no float\ndrift. A LIST row is capped\
+    \ (4096 errors).\n\n**Deferred (documented):** the worker's 9 file/glob **table**\
+    \ functions\n(`mt103`, `mt202`, `mt940`, `mt942`, `pacs002`, `pacs008`, `pain001`,\n\
+    `camt053`, `camt054`, + `scan`) read a file-path source the VGI host\nexposes\
+    \ but a loadable extension has no surface for; the underlying\nparse is fully\
+    \ available in-process and the scalars above reuse it.\n\n**Install:** `INSTALL\
+    \ iso20022 FROM community;`\n"

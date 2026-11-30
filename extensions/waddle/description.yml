@@ -12,7 +12,7 @@ extension:
   opt_in_platforms: windows_arm64;
 repo:
   github: duckdb/extension-template
-  ref: cfaf3e236008e782d27f4341b0ee036002d0a449
+  ref: 17f0d300f18616e554f7cc86d54e878b82334412
 docs:
   hello_world: 'SELECT waddle(''DuckDB!'');
 
